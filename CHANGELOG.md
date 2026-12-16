@@ -7,6 +7,10 @@ Version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ---
 
+## [1.10.0] — 2026-12-16 — Nashu
+
+The member ID changes from `vigil` to `nashu`. The VIGIL methodology and authority are unchanged. Existing handoffs remain readable.
+
 ## [1.9.0] — 2026-08-18 — Self-contained EIIS v3 package
 
 ### Changed

@@ -1,5 +1,5 @@
 contract_version: "1.0"
-from: vigil
+from: nashu
 to: apivr
 edge_origin: roster
 performatives_allowed:
@@ -8,7 +8,7 @@ performatives_allowed:
   - INFORM
 artifacts:
   - kind: root-cause-report
-    schema_ref: ../schemas/per-eidolon/root-cause-report.v1.json
+    schema_ref: ../root-cause-report.v2.json
     required_sections:
       - reproduction
       - hypotheses
@@ -20,8 +20,8 @@ context_delta:
   required_handles: []
 trust_level: high
 notes: >
-  VIGIL returns a root-cause attribution (and, when authority allows, a
+  Nashu returns a root-cause attribution (and, when authority allows, a
   verified patch) to the APIVR-Δ that escalated. Listed in roster:
-  vigil.handoffs.lateral contains apivr. CRITIQUE is reserved for the case
-  where VIGIL disputes APIVR-Δ's repair hypothesis without yet supplying a
+  nashu.handoffs.lateral contains apivr. CRITIQUE is reserved for the case
+  where Nashu disputes APIVR-Δ's repair hypothesis without yet supplying a
   verified alternative.

@@ -1,13 +1,13 @@
 contract_version: "1.0"
-from: vigil
-to: idg
+from: nashu
+to: orran
 edge_origin: roster
 performatives_allowed:
   - PROPOSE
   - INFORM
 artifacts:
   - kind: root-cause-report
-    schema_ref: ../schemas/per-eidolon/root-cause-report.v1.json
+    schema_ref: ../root-cause-report.v2.json
     required_sections:
       - reproduction
       - hypotheses
@@ -20,7 +20,7 @@ context_delta:
   required_handles: []
 trust_level: standard
 notes: >
-  VIGIL routes a finalised attribution to IDG when the incident merits
+  Nashu routes a finalised attribution to Orran when the incident merits
   chronicling (post-mortem, ADR, runbook update). Listed in roster:
-  vigil.handoffs.lateral contains idg. chronicle_hooks names the
-  documentation surfaces IDG should target.
+  nashu.handoffs.lateral contains orran. chronicle_hooks names the
+  documentation surfaces Orran should target.

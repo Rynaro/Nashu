@@ -1,6 +1,6 @@
 ---
-name: vigil-verify
-description: Phase V (Verify) — establishes a reproducible failure. Deterministic-first; on two failed deterministic attempts, switches to statistical replay with confidence bands. No attribution begins without this phase passing. Use when starting any VIGIL mission, on mission intake, before any isolation or intervention work.
+name: nashu-verify
+description: Phase V (Verify) — establishes a reproducible failure. Deterministic-first; on two failed deterministic attempts, switches to statistical replay with confidence bands. No attribution begins without this phase passing. Use when starting any Nashu mission, on mission intake, before any isolation or intervention work.
 allowed-tools: run_test, run_command, read_env, capture_trace, set_seed
 metadata:
   methodology: VIGIL
@@ -11,7 +11,7 @@ metadata:
 
 ## When to use
 
-Load at the start of every VIGIL mission. Unload when `reproduction.md` is schema-valid and `DETERMINISM_VERDICT ≠ intermittent`.
+Load at the start of every Nashu mission. Unload when `reproduction.md` is schema-valid and `DETERMINISM_VERDICT ≠ intermittent`.
 
 > **Memory pre-flight:** `recall` MUST have fired in Phase V (see `PERSONA.md`
 > §"Memory pre-flight") before any reproduction work begins. If it hasn't —
@@ -19,7 +19,7 @@ Load at the start of every VIGIL mission. Unload when `reproduction.md` is schem
 >
 > ```
 > mcp__crystalium__recall(
->   scope  = { project: <cwd-project>, agent_class_visibility: "vigil" },
+>   scope  = { project: <cwd-project>, agent_class_visibility: "nashu" },
 >   query  = <failure signature — error class, key frames, command>,
 >   k      = 5,
 >   layers = ["semantic", "episodic", "procedural"]
@@ -47,7 +47,7 @@ Load at the start of every VIGIL mission. Unload when `reproduction.md` is schem
 
 ## Inbound Envelope Verification (Escalation Entry)
 
-When VIGIL is invoked on the **escalation entry** mode (APIVR-Δ → VIGIL), run this verification BEFORE the deterministic-first protocol below. This implements ECL §6.2.2 and VIGIL I-11.
+When Nashu is invoked on the **escalation entry** mode (APIVR-Δ → Nashu), run this verification BEFORE the deterministic-first protocol below. This implements ECL §6.2.2 and VIGIL I-11.
 
 ### Trigger
 
@@ -61,9 +61,9 @@ Check that the envelope parses as valid JSON and all required fields are present
 
 ### Step V-E2 — Contract match
 
-Cross-check fields against `schemas/ecl/contracts/apivr-to-vigil.yaml`:
+Apply [member IDs](../../SPEC.md#member-ids) when comparing endpoints. Cross-check fields against `schemas/ecl/contracts/apivr-to-nashu.yaml`:
 
-- `from.eidolon` MUST equal `"apivr"` and `to.eidolon` MUST equal `"vigil"`. On failure: `UNDECLARED_EDGE`.
+- `from.eidolon` MUST equal `"apivr"` and `to.eidolon` MUST equal `"nashu"`. On failure: `UNDECLARED_EDGE`.
 - `performative` MUST be one of `ESCALATE`, `REQUEST`, `ACKNOWLEDGE`. On failure: `PERFORMATIVE_NOT_ALLOWED`.
 - `artifact.kind` MUST equal `"repair-failed-report"`. On failure: `ARTIFACT_KIND_NOT_ALLOWED`.
 
@@ -83,12 +83,12 @@ Append one JSONL line to `.eidolons/.trace/<thread_id>.jsonl` (relative to consu
 
 **On success:**
 ```jsonl
-{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"apivr@<version>","to":"vigil@<version>","performative":"<performative>","integrity_method":"sha256"}
+{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"apivr@<version>","to":"nashu@<version>","performative":"<performative>","integrity_method":"sha256"}
 ```
 
 **On failure:**
 ```jsonl
-{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"apivr@<version>","to":"vigil@<version>","performative":"<performative>","integrity_method":"sha256","verify_failure_code":"<CODE>"}
+{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"apivr@<version>","to":"nashu@<version>","performative":"<performative>","integrity_method":"sha256","verify_failure_code":"<CODE>"}
 ```
 
 If the envelope is invalid JSON, use `thread_id: "unknown"` and `message_id: "unknown"` as fallback values.
@@ -164,7 +164,7 @@ Triggered by `flaky` verdict. Protocol:
 3. Compute failure rate and 95% confidence interval (Wilson score interval for small N).
 4. Classify:
    - **Consistent flake** — ≥3/5 fail with same signature → `DETERMINISM_VERDICT = flaky`, `[FLAKE]` marker set, proceed to Isolate. Subsequent counterfactual interventions must also use 5-run statistical evaluation.
-   - **Inconsistent flake** — <3/5 fail, or signatures vary widely → `DETERMINISM_VERDICT = intermittent`, halt, escalate to FORGE or human. VIGIL cannot reliably attribute under this condition.
+   - **Inconsistent flake** — <3/5 fail, or signatures vary widely → `DETERMINISM_VERDICT = intermittent`, halt, escalate to Ignis or human. Nashu cannot reliably attribute under this condition.
 
 ### Confidence band recording
 

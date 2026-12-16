@@ -1,21 +1,21 @@
 ---
-name: vigil-verify-incoming
-description: Blocking, symmetric receiver-side integrity gate for inbound ECL hand-offs. Enforces ECL §6.2.2: REFUSES to process any upstream artefact whose SHA-256 envelope has not been verified and passed by the orchestrator; hands back to the orchestrator on failure. Use when reading any upstream artefact handed off to VIGIL that carries a sibling .envelope.json.
+name: nashu-verify-incoming
+description: Blocking, symmetric receiver-side integrity gate for inbound ECL hand-offs. Enforces ECL §6.2.2: REFUSES to process any upstream artefact whose SHA-256 envelope has not been verified and passed by the orchestrator; hands back to the orchestrator on failure. Use when reading any upstream artefact handed off to Nashu that carries a sibling .envelope.json.
 metadata:
   methodology: VIGIL
   phase: pre-V
 ---
 
-# Verify-Incoming Skill — VIGIL (blocking, symmetric)
+# Verify-Incoming Skill — Nashu (blocking, symmetric)
 
 ## When to use
 
-Load when reading any upstream artefact handed off to VIGIL that carries a sibling `.envelope.json`. Do NOT skip this gate for any inbound ECL hand-off edge.
+Load when reading any upstream artefact handed off to Nashu that carries a sibling `.envelope.json`. Do NOT skip this gate for any inbound ECL hand-off edge.
 
 ---
 
 Receiver-side integrity gate for inbound ECL hand-offs. When an upstream
-artefact arrives with a sibling `.envelope.json`, VIGIL MUST NOT process the
+artefact arrives with a sibling `.envelope.json`, Nashu MUST NOT process the
 payload unless its SHA-256 integrity has been **verified and passed**. This is
 the **blocking** posture mandated by ECL §6.2.2 ("a receiver SHALL NOT process a
 payload whose integrity tag does not match"). It is **symmetric**: every Eidolon
@@ -31,9 +31,9 @@ in the roster ships this same gate, so no hand-off edge can silently skip it.
 
 ## Where the cryptographic check runs (and why the receiver only reads)
 
-VIGIL's tool surface cannot run the SHA-256 gate itself (receiver Eidolons
+Nashu's tool surface cannot run the SHA-256 gate itself (receiver Eidolons
 have restricted or no Bash). The mechanical check therefore runs **at the
-orchestrator**, once, before VIGIL is dispatched:
+orchestrator**, once, before Nashu is dispatched:
 
 ```sh
 # Orchestrator pre-step (host LLM, full Bash) — already shipped in the nexus CLI:
@@ -43,7 +43,7 @@ eidolons run --verify <artefact>.envelope.json --verify-block  # gates the route
 ```
 
 The gate writes a `verify_pass` (or `verify_fail`) trace event keyed by
-`message_id`. VIGIL then enforces the result using **only `Read`** — no Bash
+`message_id`. Nashu then enforces the result using **only `Read`** — no Bash
 required:
 
 1. Read `.eidolons/.trace/<thread_id>.jsonl` (the `thread_id` is
@@ -54,7 +54,7 @@ required:
 4. **`verify_fail`, or no matching event** → integrity unconfirmed → **REFUSE**
    (see Failure Mode). Do **not** process the payload.
 
-**Defense-in-depth (optional):** if VIGIL's host happens to grant Bash with
+**Defense-in-depth (optional):** if Nashu's host happens to grant Bash with
 `eidolons` on PATH, it MAY independently re-run `eidolons verify-envelope
 <env> --block` and abort on a non-zero exit. The orchestrator pre-verify is the
 contract; self-verification is an additional guard, never a replacement.
@@ -68,7 +68,7 @@ available):
 
 ```
 mcp__crystalium__recall(
-  scope  = { project: <cwd-project>, agent_class_visibility: "vigil" },
+  scope  = { project: <cwd-project>, agent_class_visibility: "nashu" },
   query  = <artefact GOAL + from.eidolon + artifact.kind>,
   k      = 5,
   layers = ["semantic", "episodic", "procedural"]
@@ -109,20 +109,22 @@ silently and process normally.
 
 ---
 
-## Inbound edges VIGIL accepts
+## Inbound edges Nashu accepts
 
-`to.eidolon` MUST equal `vigil`. `from.eidolon` MUST be a declared upstream
+Apply [member IDs](../../SPEC.md#member-ids) to both endpoints for the following checks. Verify the original bytes.
+
+`to.eidolon` MUST equal `nashu`. `from.eidolon` MUST be a declared upstream
 sender. Performative and `artifact.kind` are validated against the ECL inbound
-contract `contracts/<from>-to-vigil.yaml` (source of truth); the table below
+contract `contracts/<from>-to-nashu.yaml` (source of truth); the table below
 is the convenience summary:
 
 | from | performative(s) | `artifact.kind` |
 |---|---|---|
 | `apivr` | PROPOSE, INFORM | `change-summary` |
-| `atlas` | PROPOSE, INFORM | `scout-report` |
+| `locke` | PROPOSE, INFORM | `scout-report` |
 | `spectra` | PROPOSE, INFORM | `spec` |
-| `idg` | PROPOSE, INFORM | `doc-report` |
-| `forge` | PROPOSE, INFORM, CRITIQUE | `reasoning-report` |
+| `orran` | PROPOSE, INFORM | `doc-report` |
+| `ignis` | PROPOSE, INFORM, CRITIQUE | `reasoning-report` |
 
 A hand-off whose `from.eidolon` is not listed, or whose performative /
 `artifact.kind` is not allowed for that edge, is an `UNDECLARED_EDGE` /
@@ -135,9 +137,9 @@ A hand-off whose `from.eidolon` is not listed, or whose performative /
 On **any** integrity or contract failure:
 
 1. Append a `verify_fail` event to `.eidolons/.trace/<thread_id>.jsonl`.
-2. Print to stderr: `[vigil-verify-incoming] REFUSE: <FAILURE_CODE> from <from.eidolon>`.
+2. Print to stderr: `[nashu-verify-incoming] REFUSE: <FAILURE_CODE> from <from.eidolon>`.
 3. **Do not process the payload.** Hand control back to the **orchestrator** with
-   a refusal. The orchestrator routes the failure to **VIGIL** (integrity /
+   a refusal. The orchestrator routes the failure to **Nashu** (integrity /
    tamper investigation) or to the **human** — never a silent retry, never a
    silent process-anyway.
 
@@ -157,12 +159,12 @@ envelope is unparseable, use `unknown`.
 
 **verify_pass:**
 ```json
-{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"vigil@<version>","performative":"<performative>","integrity_method":"sha256"}
+{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"nashu@<version>","performative":"<performative>","integrity_method":"sha256"}
 ```
 
 **verify_fail:**
 ```json
-{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"vigil@<version>","integrity_method":"sha256","verify_failure_code":"<CODE>","decision":"refused"}
+{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"nashu@<version>","integrity_method":"sha256","verify_failure_code":"<CODE>","decision":"refused"}
 ```
 
 ---

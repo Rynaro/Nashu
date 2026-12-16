@@ -173,14 +173,14 @@ load helpers
   done
 }
 
-@test "ise: both envelope templates' from.version matches vigil-1.8.0's version" {
+@test "ise: both envelope templates' from.version matches the installed package version" {
   if ! command -v jq &>/dev/null; then
     skip "jq not available"
   fi
   for f in root-cause-report escalation-brief; do
     run jq -r '.from.version' "$VIGIL_ROOT/templates/${f}.envelope.json"
     [ "$status" -eq 0 ]
-    [[ "$output" == "1.8.0" ]]
+    [[ "$output" == "$(jq -r .version "$VIGIL_ROOT/manifest.json")" ]]
   done
 }
 
@@ -234,10 +234,10 @@ load helpers
 
 @test "convergence: verify-incoming.md accepted-artifact table is preserved (VIGIL-specific inbound edges)" {
   grep -q '| `apivr` | PROPOSE, INFORM | `change-summary` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
-  grep -q '| `atlas` | PROPOSE, INFORM | `scout-report` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
+  grep -q '| `locke` | PROPOSE, INFORM | `scout-report` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
   grep -q '| `spectra` | PROPOSE, INFORM | `spec` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
-  grep -q '| `idg` | PROPOSE, INFORM | `doc-report` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
-  grep -q '| `forge` | PROPOSE, INFORM, CRITIQUE | `reasoning-report` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
+  grep -q '| `orran` | PROPOSE, INFORM | `doc-report` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
+  grep -q '| `ignis` | PROPOSE, INFORM, CRITIQUE | `reasoning-report` |' "$VIGIL_ROOT/skills/verify-incoming/SKILL.md"
 }
 
 @test "convergence: verify-incoming.md posture is still BLOCKING (unchanged by convergence)" {
