@@ -1,5 +1,5 @@
 ---
-name: vigil-graph
+name: nashu-graph
 description: Phase G (Graph) — builds the Information Dependency Graph from candidate fault nodes. Distinguishes propagated symptoms from root candidates using information flow, not temporal order; ranks root candidates by descendant count. Use after `fault-surface.md` is schema-valid with ≥1 candidate, before the Intervene phase.
 allowed-tools: view_file, search_symbol, graph_query, dep_graph_query, trace_inspect
 metadata:
@@ -111,7 +111,7 @@ Formal procedure:
 If the graph contains a cycle, one of two things is happening:
 
 1. **False edge** — one of the edges in the cycle is not evidence-backed. Re-audit; likely an inferred edge that should be removed.
-2. **Genuine feedback loop** — recursion, mutual callbacks, or circular state dependency. In this case: halt, emit `[DISPUTED]`, escalate to human review with the cycle documented. VIGIL does not auto-resolve feedback loops.
+2. **Genuine feedback loop** — recursion, mutual callbacks, or circular state dependency. In this case: halt, emit `[DISPUTED]`, escalate to human review with the cycle documented. Nashu does not auto-resolve feedback loops.
 
 ### Disconnected subgraphs
 

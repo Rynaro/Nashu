@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release:
-    name: Release VIGIL v${{ inputs.version }}
+    name: Release Nashu v${{ inputs.version }}
     uses: Rynaro/eidolons/.github/workflows/eidolon-release-template.yml@main
     with:
       version: ${{ inputs.version }}

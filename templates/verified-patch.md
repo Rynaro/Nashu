@@ -106,7 +106,7 @@ git apply --check [path/to/this/patch.diff]   # dry run first
 
 - Downstream re-resolves on current head
 - Re-run verification after re-apply
-- If re-application diverges from the verified-sandbox outcome, re-invoke VIGIL on the current head
+- If re-application diverges from the verified-sandbox outcome, re-invoke Nashu on the current head
 
 ---
 
@@ -130,19 +130,19 @@ git apply --check [path/to/this/patch.diff]   # dry run first
 
 ---
 
-*VIGIL — Verified Patch Template*
+*Nashu — Verified Patch Template*
 ```
 
 ---
 
 ## Guidance
 
-- **No improvements.** If you had an urge to fix surrounding code "while you're at it," resist. The patch must contain only the verified counterfactual. Out-of-scope improvements route to SPECTRA as a Delta suggestion, not to VIGIL's patch.
+- **No improvements.** If you had an urge to fix surrounding code "while you're at it," resist. The patch must contain only the verified counterfactual. Out-of-scope improvements route to SPECTRA as a Delta suggestion, not to Nashu's patch.
 - **Minimal diff syntax.** Use standard unified diff format. Not a rewrite, not a refactor — just what the counterfactual required.
 - **Risk honesty.** If the risk is high, say so. Downstream needs to decide whether to apply directly or go through a plan (SPECTRA).
 - **Base commit matters.** Record the SHA at which the sandbox verification happened. If downstream applies to a different SHA, they re-verify.
-- **No auto-apply.** VIGIL emits; downstream applies. Even with `write` authority, the patch is a handoff artifact, not an in-place modification.
+- **No auto-apply.** Nashu emits; downstream applies. Even with `write` authority, the patch is a handoff artifact, not an in-place modification.
 
 ---
 
-*VIGIL — Verified Patch Template*
+*Nashu — Verified Patch Template*

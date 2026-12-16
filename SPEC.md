@@ -3,11 +3,19 @@
 > **Status:** v1.0 — authoritative.
 > **Methodology-type:** Debugger / Diagnostician (capability class).
 > **Scope:** Code failures — failing tests, regressions, heisenbugs, compound failures, APIVR-Δ escalations.
-> **Out of scope:** Feature implementation (APIVR-Δ), planning (SPECTRA), documentation (IDG), healthy-codebase exploration (ATLAS), open-ended reasoning (FORGE).
+> **Out of scope:** Feature implementation (APIVR-Δ), planning (SPECTRA), documentation (Orran), healthy-codebase exploration (Locke), open-ended reasoning (Ignis).
 
-VIGIL is the Eidolons team's **forensic specialist**. It is called when a failure resists normal repair. Its mission is not to fix, plan, or describe — it is to **attribute root causes under evidence discipline** and emit verified findings that downstream members can act on.
+Nashu is the Eidolons team's **forensic specialist**. It is called when a failure resists normal repair. Its mission is not to fix, plan, or describe — it is to **attribute root causes under evidence discipline** and emit verified findings that downstream members can act on.
 
 ---
+
+## Member IDs
+
+For member fields only, compare `atlas` as `locke`, `idg` as `orran`, `forge` as `ignis` and `vigil` as `nashu`. Resolve both endpoints of a contract filename the same way before lookup. Each pair identifies one actor, with exactly the same allowed edges, authority, memory scope and independence checks. A role label grants no identity. Reject conflicting declarations. Verify the original bytes and retain the original attribution, paths and trace. For Crystalium calls, use the original `vigil` identity in scope and actor fields unless the pinned service is verified to accept `nashu`. Keep the same project and visibility filters.
+
+Templates show canonical names. Use them only when the verified peer release accepts them. The first compatible packages are `locke@1.15.0`, `orran@1.12.0`, `ignis@1.12.0`, `nashu@1.10.0`, `ramza@1.2.0`, `vivi@1.5.0`, `kupo@1.5.0` and `gilgamesh@1.2.0`. For a legacy run or if any recipient is old or unknown, select the former IDs in the envelope and shared payload before hashing. Never retry a refusal under another name. Leave methodology versions and report IDs intact.
+
+Use the local v2 validation profiles where present. They accept both spellings without changing the wire format. The v1 files preserve the original definitions.
 
 ## 1. Architectural Invariants
 
@@ -23,9 +31,9 @@ Every VIGIL implementation enforces these, mechanically where possible:
 | I-6 | **Flag-gated authority** | `read-only` / `sandbox` / `write` set at mission start; write never inferred |
 | I-7 | **Evidence-anchored findings** | Every claim carries `path:line_start-line_end` + confidence tier (`H|M|L`) + counterfactual result |
 | I-8 | **Non-determinism declared, not masked** | Deterministic-first; two failures → statistical mode with confidence bands; `[FLAKE]` marker mandatory |
-| I-9 | **Sandbox adapter interface** | VIGIL does not implement sandboxing; it uses whatever adapter the harness provides (Docker, language-native, bubblewrap, etc.) |
+| I-9 | **Sandbox adapter interface** | Nashu does not implement sandboxing; it uses whatever adapter the harness provides (Docker, language-native, bubblewrap, etc.) |
 | I-10 | **Telemetry-driven compaction** | ≥60% context → async fold; ≥85% → halt and checkpoint |
-| I-11 | **ECL envelope emission gates downstream hand-off** | Every artefact handed to APIVR-Δ, SPECTRA, IDG, or FORGE MUST be accompanied by an `*.envelope.json` sidecar conforming to the ECL envelope schema (see [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) — `envelope.v2.json`; `envelope.v1.json` for a v1.x sidecar accepted during the §7.3 compatibility window). Inbound envelopes from APIVR-Δ MUST be verified before the payload is processed (Phase V escalation entry). |
+| I-11 | **ECL envelope emission gates downstream hand-off** | Every artefact handed to APIVR-Δ, SPECTRA, Orran, or Ignis MUST be accompanied by an `*.envelope.json` sidecar conforming to the ECL envelope schema (see [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) — `envelope.v2.json`; `envelope.v1.json` for a v1.x sidecar accepted during the §7.3 compatibility window). Inbound envelopes from APIVR-Δ MUST be verified before the payload is processed (Phase V escalation entry). |
 
 **Why mechanical.** Model-level instructions alone drift under long-horizon pressure. The research literature converges on this across GraphTracer (arXiv:2510.10581), AgenTracer (arXiv:2509.03312), and the Lifecycle of Failures study (arXiv:2509.23735): attribution accuracy lifts substantially (46.3% → 65.8% in the lifecycle paper) when replay and dependency-graph construction are harness-enforced rather than prompt-suggested.
 
@@ -52,11 +60,11 @@ Each phase is a contract. Inputs are explicit; outputs are schema-validated; exi
 - Repository root + test command + environment spec
 - Mission authority flag: `read-only` / `sandbox` / `write`
 
-**ECL inbound verification (escalation entry mode).** When VIGIL is invoked on the escalation entry mode (APIVR-Δ → VIGIL), Phase V MUST verify the inbound envelope BEFORE processing the payload:
+**ECL inbound verification (escalation entry mode).** When Nashu is invoked on the escalation entry mode (APIVR-Δ → Nashu), Phase V MUST verify the inbound envelope BEFORE processing the payload:
 
 1. Read `<repair-failed-report>.envelope.json` if present alongside the upstream artifact.
 2. Validate it against the ECL envelope schema (see [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) — `envelope.v2.json`; accept `envelope.v1.json` shape for a v1.x sidecar received during the §7.3 compatibility window).
-3. Confirm `from.eidolon == "apivr"` and `to.eidolon == "vigil"` and `performative ∈ {ESCALATE, REQUEST, ACKNOWLEDGE}` per the APIVR→VIGIL hand-off contract (see [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) — `contracts/apivr-to-vigil.yaml`).
+3. With [member IDs](#member-ids) resolved, confirm `from.eidolon == "apivr"` and `to.eidolon == "nashu"` and `performative ∈ {ESCALATE, REQUEST, ACKNOWLEDGE}` per the APIVR→Nashu hand-off contract (see [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) — `contracts/apivr-to-nashu.yaml`).
 4. Recompute `sha256` of the payload bytes and confirm it matches `envelope.integrity.value`.
 5. Append `verify_pass` or `verify_fail` trace event to `.eidolons/.trace/<thread_id>.jsonl` (relative to consumer project root per ECL §5.1.1).
 6. On `verify_fail`: halt mission, emit a `[GAP]` finding referencing the failure code (`INTEGRITY_MISMATCH` / `SCHEMA_INVALID` / `UNDECLARED_EDGE` / `PERFORMATIVE_NOT_ALLOWED` per ECL §5.3).
@@ -158,7 +166,7 @@ If no envelope sidecar is present (non-ECL APIVR-Δ), skip verification and proc
    - **No change** → hypothesis falsified
    - **New failure** → hypothesis falsified but reveals a compound issue — log for `Learn` phase
 4. If multiple hypotheses flip: the one with the **smallest intervention** wins. Ties → `[DISPUTED]` and escalate.
-5. If zero hypotheses flip after budget exhausted (5 interventions) → **escalate to FORGE** with full evidence bundle.
+5. If zero hypotheses flip after budget exhausted (5 interventions) → **escalate to Ignis** with full evidence bundle.
 
 **Hard constraints.**
 - Intervention budget is **5 hard max**. The 5th intervention either flips or the mission escalates.
@@ -183,13 +191,13 @@ If no envelope sidecar is present (non-ECL APIVR-Δ), skip verification and proc
 2. **`root-cause-report-<mission-id>.envelope.json`** (or `…envelope.<recipient>.json` for fan-out) — ECL v2.0 envelope sidecar; envelope structure defined by the ECL envelope schema (see [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) — `envelope.v2.json`)
 3. **`verified-patch.diff`** — if authority ≥ `sandbox` and survivor was a code change
 4. **`failure-signature.yaml`** — entry for the semantic memory ledger
-5. **Handoff directive** — pointer to downstream recipient (APIVR-Δ / SPECTRA / IDG / human)
+5. **Handoff directive** — pointer to downstream recipient (APIVR-Δ / SPECTRA / Orran / human)
 
 **ECL envelope emission (Phase L).** After the payload is written, emit the envelope sidecar(s) per I-11:
 
 1. Compute `sha256` of the payload bytes.
 2. Generate a UUIDv7 `message_id`. Reuse `thread_id` from the inbound envelope on escalation entry; generate a new one on consultant/post-hoc first emit.
-3. For fan-out (e.g. SPEC_DEFECT → SPECTRA + IDG): write the payload once, then write **one envelope per recipient** with distinct `message_id` values and shared `thread_id` and `parent_id`. File suffix: `<basename>.envelope.<recipient>.json` (e.g. `…envelope.spectra.json`, `…envelope.idg.json`). The `vigil-to-idg` envelope MUST set `constraints.trust_level: "standard"`; `vigil-to-apivr` and `vigil-to-spectra` envelopes MUST set `constraints.trust_level: "high"`.
+3. For fan-out (e.g. SPEC_DEFECT → SPECTRA + Orran): write the payload once, then write **one envelope per recipient** with distinct `message_id` values and shared `thread_id` and `parent_id`. File suffix: `<basename>.envelope.<recipient>.json` (e.g. `…envelope.spectra.json`, `…envelope.orran.json`). The `nashu-to-orran` envelope MUST set `constraints.trust_level: "standard"`; `nashu-to-apivr` and `nashu-to-spectra` envelopes MUST set `constraints.trust_level: "high"`.
 4. Set `ise.assertion_grade` per `skills/intervene/SKILL.md` § ISE Grade on the Root-Cause Report (conditional on authority) and `ise.receiver_authorization: {auto_route: true, auto_merge: false, auto_deploy: false}` on every envelope (ECL v2.0 §6.5).
 5. Append one `emit` trace event per envelope to `.eidolons/.trace/<thread_id>.jsonl` (relative to consumer project root per ECL §5.1.1; create the directory if absent).
 
@@ -205,7 +213,7 @@ If no envelope sidecar is present (non-ECL APIVR-Δ), skip verification and proc
 **Hard constraints.**
 - `root-cause-report.md` must be schema-valid. Missing counterfactual evidence → cannot emit `[ROOT-CAUSE]`, must emit `[HYPOTHESIS-N]` at best and escalate.
 - `FAILURE_SIGNATURE` must be de-duplicated against existing memory entries before adding. Increment frequency count on match.
-- No recommendations beyond the specific verified fix. Broader improvements route to SPECTRA, not VIGIL.
+- No recommendations beyond the specific verified fix. Broader improvements route to SPECTRA, not Nashu.
 
 **Exit criteria.** Schema-validated `root-cause-report.md` + appropriate handoff artifact + memory entry written.
 
@@ -213,7 +221,7 @@ If no envelope sidecar is present (non-ECL APIVR-Δ), skip verification and proc
 
 ## 3. Failure Taxonomy
 
-VIGIL classifies every attribution into one of these categories. This is not an optional tag — it is used by `FAILURE_SIGNATURE` de-duplication and by downstream Eidolons to route the fix.
+Nashu classifies every attribution into one of these categories. This is not an optional tag — it is used by `FAILURE_SIGNATURE` de-duplication and by downstream Eidolons to route the fix.
 
 | Category | Typical Signature | Minimal Intervention | Downstream Recipient |
 |----------|-------------------|----------------------|----------------------|
@@ -279,7 +287,7 @@ For each `[FINDING-NNN]` emission, the following evidence is required at the sta
                     │               │     + failure-signature.yaml
                     └───────┬───────┘
                             ▼
-                 [Downstream: APIVR-Δ / SPECTRA / IDG / FORGE / human]
+                 [Downstream: APIVR-Δ / SPECTRA / Orran / Ignis / human]
 ```
 
 ---
@@ -289,7 +297,7 @@ For each `[FINDING-NNN]` emission, the following evidence is required at the sta
 VIGIL is defined in terms of six abstractions. Any concrete implementation is valid if it provides these:
 
 1. **Reproduction Harness** — runs a specific failing test/command with controlled env (deterministic mode: fixed seed, pinned deps, isolated fs; statistical mode: repeat N times, aggregate outcomes).
-2. **Sandbox Adapter** — pluggable interface that executes counterfactual interventions in isolation. Implementations may use Docker/Podman, language-native test harnesses (pytest, jest), host-level sandboxes (Firejail, bubblewrap, nsjail), or language-specific tooling. VIGIL requires the interface; the harness chooses the mechanism.
+2. **Sandbox Adapter** — pluggable interface that executes counterfactual interventions in isolation. Implementations may use Docker/Podman, language-native test harnesses (pytest, jest), host-level sandboxes (Firejail, bubblewrap, nsjail), or language-specific tooling. Nashu requires the interface; the harness chooses the mechanism.
 3. **Trace Source** — structured failure trace. Preferred: OpenTelemetry GenAI-compatible spans. Acceptable: structured logs, test runner XML, LSP diagnostics. Unstructured text logs are parsed on best-effort basis.
 4. **Dependency Analyzer** — minimum: AST-level call/data-flow graph for the mission scope. Tree-sitter is default; language-native analyzers (Prism, rust-analyzer, clangd) are acceptable substitutes.
 5. **Diff Engine** — applies minimal-scope patches in sandbox; reverts cleanly on rollback.
@@ -335,34 +343,34 @@ Canary dataset: `evals/canary/` — includes deterministic regressions, heisenbu
 
 ## 9. Memory Protocol (CRYSTALIUM)
 
-VIGIL integrates with CRYSTALIUM for persistent memory across missions. Full
+Nashu integrates with CRYSTALIUM for persistent memory across missions. Full
 layer × tier matrix: `eidolons/methodology/cortex/memory-protocol.md`.
 
 **Recall pre-flight (Phase V / Isolate entry):** before any reproduction work,
 call `mcp__crystalium__recall` with the failure signature as query,
 `layers=["semantic","episodic","procedural"]`, `k=5`, and
-`agent_class_visibility:"vigil"`. Prior procedural patterns (how a similar
+`agent_class_visibility:"nashu"`. Prior procedural patterns (how a similar
 failure class was isolated) and semantic root-cause knowledge (what causes this
 signature) surface here and fold into hypothesis generation. See `PERSONA.md`
 §"Memory pre-flight" and `skills/verify/SKILL.md` for the precise call shape.
 
 **Ingest spine (Phase L):** after the ECL envelope is emitted, call
 `mcp__crystalium__ingest(envelope, payload=<root-cause-report>)` to persist
-the handoff at T1. `from.eidolon=vigil` drives tier derivation. See
+the handoff at T1. `from.eidolon=nashu` drives tier derivation. See
 `skills/learn/SKILL.md §"CRYSTALIUM Memory"`.
 
 **Learned-pattern commit (VIGIL extension):** also in Phase L, for each
 corroborated debugging pattern surfaced during the mission, call
 `mcp__crystalium__commit(layer=procedural OR semantic, payload=<pattern>,
-provenance={author_agent:"vigil"})`. Procedural commits capture reusable
+provenance={author_agent:"nashu"})`. Procedural commits capture reusable
 isolation / intervention techniques; semantic commits capture categorical
 root-cause knowledge. Both feed the Dream→semantic promotion gate. `author_agent`
-MUST be `"vigil"` on every direct commit.
+MUST be `"nashu"` on every direct commit.
 
 **Session end:** call `mcp__crystalium__session_end()` once per mission
 completion to trigger Dream consolidation asynchronously.
 
-**Graceful skip:** if `mcp__crystalium__*` tools are unavailable, VIGIL
+**Graceful skip:** if `mcp__crystalium__*` tools are unavailable, Nashu
 proceeds without memory — never hard-fails. EIIS standalone conformance is
 preserved.
 
@@ -376,15 +384,15 @@ preserved.
 
 VIGIL v1.8.0 emits ECL v2.0 envelopes by default on all inter-Eidolon hand-offs. The `ECL_VERSION` file in the repository root declares the targeted spec version (`2.0`). The nexus reads this during `eidolons sync` and warns on mismatches exceeding one minor (per ECL §7.2).
 
-Integrity method: `sha256` for all v1.8.0 edges. `hmac-sha256` (RECOMMENDED for `trust_level: high` edges per ECL §6.3) is deferred to a future release pending `ECL_HMAC_KEY` distribution support in the nexus (D1). The choice is forwards-compatible: VIGIL can promote to `hmac-sha256` without a SemVer break in any peer.
+Integrity method: `sha256` for all v1.8.0 edges. `hmac-sha256` (RECOMMENDED for `trust_level: high` edges per ECL §6.3) is deferred to a future release pending `ECL_HMAC_KEY` distribution support in the nexus (D1). The choice is forwards-compatible: Nashu can promote to `hmac-sha256` without a SemVer break in any peer.
 
-VIGIL's own source repo vendors `schemas/ecl/envelope.v2.json` (current) alongside the retained `schemas/ecl/envelope.v1.json` (§7.3 compatibility window, through 2027-05-13) for self-contained `jq`-validation; neither is copied into the consumer install target (EIIS 3.0 §1.7 whitelist). ECL schemas and contracts remain maintained upstream at [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) as the source of truth — implementors requiring offline validation without cloning VIGIL should fetch `envelope.v2.json` and `contracts/apivr-to-vigil.yaml` directly from that repository.
+Nashu's own source repo vendors `schemas/ecl/envelope.v2.json` (current) alongside the retained `schemas/ecl/envelope.v1.json` (§7.3 compatibility window, through 2027-05-13) for self-contained `jq`-validation; neither is copied into the consumer install target (EIIS 3.0 §1.7 whitelist). ECL schemas and contracts remain maintained upstream at [Rynaro/eidolons-ecl](https://github.com/Rynaro/eidolons-ecl) as the source of truth — implementors requiring offline validation without cloning Nashu should fetch `envelope.v2.json` and `contracts/apivr-to-nashu.yaml` directly from that repository.
 
-**ISE trust hierarchy (ECL v2.0 §6.5).** VIGIL's emitted envelopes MAY carry the optional `ise` block. `root-cause-report`'s `ise.assertion_grade` is conditional on authority — see `skills/intervene/SKILL.md` § ISE Grade on the Root-Cause Report for the full rule. `escalation-brief` is always `self-attested`. All emitted envelopes set `ise.receiver_authorization = {auto_route: true, auto_merge: false, auto_deploy: false}` — VIGIL never authorizes a receiver to merge or deploy on its behalf.
+**ISE trust hierarchy (ECL v2.0 §6.5).** Nashu's emitted envelopes MAY carry the optional `ise` block. `root-cause-report`'s `ise.assertion_grade` is conditional on authority — see `skills/intervene/SKILL.md` § ISE Grade on the Root-Cause Report for the full rule. `escalation-brief` is always `self-attested`. All emitted envelopes set `ise.receiver_authorization = {auto_route: true, auto_merge: false, auto_deploy: false}` — Nashu never authorizes a receiver to merge or deploy on its behalf.
 
 ## 12. ESL Lifecycle Hop (Failure Path)
 
-In an ESL-enabled project (`mcp__tonberry__*` tools available), VIGIL owns the
+In an ESL-enabled project (`mcp__tonberry__*` tools available), Nashu owns the
 **failure path** of the Eidolons Spec Lifecycle — a checker distinct from the
 maker (maker ≠ checker, ESL C4 gate). Full lifecycle, stage definitions, and
 role bindings: `eidolons/methodology/cortex/esl-protocol.md`.
@@ -396,9 +404,9 @@ change back to the maker, then emit an `ESCALATE` envelope carrying your
 against your finding, not the symptom.
 
 **Drift gate (impl outran spec):** before archive, run
-`mcp__tonberry__drift_check --change_id <id> --checker vigil`. A mismatch between
+`mcp__tonberry__drift_check --change_id <id> --checker nashu`. A mismatch between
 the implementation and the Semantic spec is a `verify_fail` → transition back +
-`ESCALATE`. Your verify/drift envelopes carry `from.eidolon = vigil`.
+`ESCALATE`. Your verify/drift envelopes carry `from.eidolon = nashu`.
 
 **Graceful skip:** if `mcp__tonberry__*` tools are unavailable, run the normal
 V→I→G→I→L cycle and emit findings/escalations the standard way — never

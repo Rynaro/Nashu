@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Rynaro/Nashu/blob/main/schemas/ecl/root-cause-report.v2.json",
+  "title": "ECL root-cause-report profile v2",
+  "description": "Nashu root-cause report with VIGIL constraints. Accepts either spelling of the member ID.",
+  "type": "object",
+  "required": [
+    "eidolon",
+    "version",
+    "kind",
+    "status",
+    "created_at",
+    "reproduction_runs",
+    "hypotheses_count",
+    "interventions_count",
+    "blame_target"
+  ],
+  "properties": {
+    "eidolon": {
+      "enum": ["nashu", "vigil"],
+      "description": "Nashu's ID or its legacy spelling."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "SemVer of the emitting Nashu instance."
+    },
+    "kind": {
+      "const": "root-cause-report",
+      "description": "MUST equal the envelope's artifact.kind."
+    },
+    "status": {
+      "type": "string",
+      "description": "Methodology-defined status (e.g. 'ready-for-apivr', 'ready-for-spectra', 'completed')."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 UTC timestamp."
+    },
+    "thread_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "RECOMMENDED: mirror the envelope's thread_id."
+    },
+    "evidence_anchors_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of path:line citations in the body."
+    },
+    "reproduction_runs": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "VIGIL P0 (I-1): >=2 deterministic runs OR statistical CI >=85%. Mirrors local schema constraint."
+    },
+    "reproduction_ci": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Statistical confidence interval when reproduction_mode is statistical."
+    },
+    "hypotheses_count": {
+      "type": "integer",
+      "minimum": 3,
+      "description": "VIGIL P0 (I-3): >=3 hypotheses before any intervention. Mirrors local schema constraint."
+    },
+    "interventions_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "VIGIL P0 (I-5): <=5 intervention budget. Mirrors local schema constraint."
+    },
+    "blame_target": {
+      "type": "string",
+      "description": "path:line of the root cause. VIGIL P0 (I-7): evidence-anchored."
+    },
+    "verified_patch_path": {
+      "type": "string",
+      "description": "Optional path to verified-patch.diff (emitted when authority >= sandbox and survivor was code-change type)."
+    },
+    "non_determinism_declared": {
+      "type": "boolean",
+      "description": "VIGIL P0 (I-8): true if [FLAKE] mode was active during this mission."
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,5 +1,5 @@
 contract_version: "1.0"
-from: vigil
+from: nashu
 to: spectra
 edge_origin: roster
 performatives_allowed:
@@ -8,7 +8,7 @@ performatives_allowed:
   - ESCALATE
 artifacts:
   - kind: root-cause-report
-    schema_ref: ../schemas/per-eidolon/root-cause-report.v1.json
+    schema_ref: ../root-cause-report.v2.json
     required_sections:
       - reproduction
       - hypotheses
@@ -21,8 +21,8 @@ context_delta:
   required_handles: []
 trust_level: high
 notes: >
-  VIGIL routes a root cause to SPECTRA when the systemic finding indicates
+  Nashu routes a root cause to SPECTRA when the systemic finding indicates
   the spec itself is defective and re-planning is required (SPEC_DEFECT
-  routing per VIGIL methodology). Listed in roster: vigil.handoffs.lateral
+  routing per VIGIL methodology). Listed in roster: nashu.handoffs.lateral
   contains spectra. The added structural_fix_notes section flags the
   re-plan target.

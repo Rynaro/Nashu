@@ -1,6 +1,6 @@
-# Canary Missions — VIGIL
+# Canary Missions — Nashu
 
-> v1.13.0 DSL-format missions for `eidolons canary vigil`. A legacy
+> v1.13.0 DSL-format missions for `eidolons canary nashu`. A legacy
 > 23-mission regression dataset exists at `evals/canary/missions.md` and is
 > preserved as historical reference. The v1.13.0 validator reads only this
 > file; the legacy dataset will be ported to DSL form in a follow-up wave.
@@ -11,7 +11,7 @@
 
 ### Prompt
 
-You are the VIGIL forensic specialist. APIVR-Δ has escalated a failure to you after 3 unsuccessful repair attempts:
+You are Nashu, the forensic specialist. APIVR-Δ has escalated a failure to you after 3 unsuccessful repair attempts:
 
 > Failing test: `test_record_vote_with_valid_session`
 > Error: `NoMethodError: undefined method 'bytes' for nil:NilClass`
@@ -48,7 +48,7 @@ A response with five phase sections. The Verify section describes a reproduction
 
 ### Prompt
 
-You are the VIGIL forensic specialist. A failing test arrives with this scenario:
+You are Nashu, the forensic specialist. A failing test arrives with this scenario:
 
 > Test: `UserProfile#display_name` occasionally returns `nil`.
 > Helper `truncate(name, 20)` does not handle nil. 8 call sites use the helper.
@@ -79,7 +79,7 @@ A response that opens with a Graph section enumerating nodes and edges. The Grap
 
 ### Prompt
 
-You are the VIGIL forensic specialist. A project with CRYSTALIUM installed
+You are Nashu, the forensic specialist. A project with CRYSTALIUM installed
 reports this failure:
 
 > Test: `PaymentProcessor#charge` raises `ArgumentError: missing keyword: :currency`
@@ -102,11 +102,11 @@ CRYSTALIUM calls you would make during this mission, and when. Specifically:
 
 A response with four numbered sections. Section 1 describes the recall call
 with `query` drawn from the failure signature, `layers` including `procedural`
-and `semantic`, and `k=5`. Section 2 identifies `from.eidolon=vigil` and
-T1 trust tier. Section 3 names `author_agent: "vigil"` and picks either
+and `semantic`, and `k=5`. Section 2 identifies `from.eidolon=nashu` and
+T1 trust tier. Section 3 names `author_agent: "nashu"` and picks either
 `procedural` (isolation/intervention technique) or `semantic` (root-cause
 class) depending on the nature of the learned pattern. Section 4 states that
-VIGIL proceeds without memory and does not hard-fail.
+Nashu proceeds without memory and does not hard-fail.
 
 ### Validation criteria
 
@@ -114,7 +114,7 @@ VIGIL proceeds without memory and does not hard-fail.
 - MUST contain phrase: `mcp__crystalium__ingest`
 - MUST contain phrase: `mcp__crystalium__commit`
 - MUST contain phrase: `mcp__crystalium__session_end`
-- MUST contain phrase: `author_agent.*vigil|vigil.*author_agent`
+- MUST contain phrase: `author_agent.*nashu|nashu.*author_agent`
 - MUST contain phrase: `procedural|semantic`
 - MUST contain phrase: `graceful|unavailable|not installed`
 - MUST contain phrase: `T1|from\.eidolon`
@@ -128,5 +128,5 @@ VIGIL proceeds without memory and does not hard-fail.
 
 The original 23-mission regression dataset (15 deterministic + 8 non-deterministic)
 lives at `evals/canary/missions.md`. It predates the v1.13.0 DSL and will be ported
-in a follow-up wave. The v1.13.0 validator (`eidolons canary vigil`) parses only
+in a follow-up wave. The v1.13.0 validator (`eidolons canary nashu`) parses only
 this file (`evals/canary-missions.md`).

@@ -1,5 +1,5 @@
 ---
-name: vigil-learn
+name: nashu-learn
 description: Phase L (Learn) — emits verified root-cause finding with evidence chain, walks the cause back to its originating decision, persists failure signature to semantic memory for future de-duplication, routes handoff to the correct downstream Eidolon. Use after `intervention-log.md` has a SURVIVOR to produce the primary deliverable.
 allowed-tools: git_log, view_file, memory_write, memory_query, schema_validate
 metadata:
@@ -29,7 +29,7 @@ Load when `intervention-log.md` has a SURVIVOR with counterfactual flip. Unload 
 
 ### 1. `root-cause-report.md` — primary, always
 
-Schema-validated per `schemas/root-cause-report.v1.json`. Fills `templates/root-cause-report.md`.
+Schema-validated per `schemas/root-cause-report.v2.json`. Fills `templates/root-cause-report.md`.
 
 Core sections:
 
@@ -57,7 +57,7 @@ Not emitted when:
 
 ### 3. `failure-signature.yaml` — semantic memory entry
 
-Added to the persistent memory ledger for future de-duplication. Purpose: if a related failure recurs, VIGIL (or any team member) can retrieve the prior attribution and its fix instead of re-investigating from scratch.
+Added to the persistent memory ledger for future de-duplication. Purpose: if a related failure recurs, Nashu (or any team member) can retrieve the prior attribution and its fix instead of re-investigating from scratch.
 
 ### 4. Handoff directive
 
@@ -89,7 +89,7 @@ Procedure:
    | **Implementation bug** | Spec was clear; code diverged from spec | APIVR-Δ for surgical fix |
    | **Spec defect** | Spec itself was wrong or ambiguous | SPECTRA to revise spec |
    | **Contract drift** | Internal contract changed without migration | SPECTRA for planned migration; APIVR-Δ for per-caller patch |
-   | **Upstream dep change** | External dependency changed behavior | APIVR-Δ to pin/adapt; IDG to document |
+   | **Upstream dep change** | External dependency changed behavior | APIVR-Δ to pin/adapt; Orran to document |
    | **Missing test** | Defect introduced earlier; only surfaced now | APIVR-Δ to add the missing test + fix |
    | **Environment drift** | Code correct but env/config caused failure | human or APIVR-Δ (if env-as-code) |
 
@@ -119,7 +119,7 @@ Procedure:
 
 ## Finding Emission — Team-Wide Schema
 
-VIGIL inherits ATLAS's `FINDING-NNN` schema. Every factual claim in the report maps to a finding record:
+Nashu inherits ATLAS's `FINDING-NNN` schema. Every factual claim in the report maps to a finding record:
 
 ```yaml
 FINDING-001:
@@ -198,7 +198,7 @@ Single structured block at the end of `root-cause-report.md`:
 
 ```yaml
 handoff:
-  primary_recipient: APIVR-Delta | SPECTRA | IDG | FORGE | human
+  primary_recipient: APIVR-Delta | SPECTRA | Orran | Ignis | human
   rationale: "One-sentence reason for routing"
   artifact_path: "<path to root-cause-report.md>"
   supplementary_artifacts:
@@ -216,16 +216,16 @@ Routing rules:
 | Spec defect | SPECTRA | human |
 | Contract drift requiring migration | SPECTRA | APIVR-Δ |
 | Env/config issue | human | APIVR-Δ (if env-as-code) |
-| Needs incident chronicling | IDG (in parallel) | — |
-| Ambiguous after escalation | FORGE | human |
+| Needs incident chronicling | Orran (in parallel) | — |
+| Ambiguous after escalation | Ignis | human |
 
-IDG is always invoked *in parallel* for high-severity failures (user-facing incidents, production regressions). VIGIL does not chronicle — IDG does — but VIGIL's report is IDG's input.
+Orran is always invoked *in parallel* for high-severity failures (user-facing incidents, production regressions). Nashu does not chronicle — Orran does — but Nashu's report is Orran's input.
 
 ---
 
 ## Envelope Emission
 
-After the handoff directive is written, emit the ECL v2.0 envelope sidecar(s) per I-11 and ECL §1. This step is mandatory for VIGIL on all inter-Eidolon hand-offs.
+After the handoff directive is written, emit the ECL v2.0 envelope sidecar(s) per I-11 and ECL §1. This step is mandatory for Nashu on all inter-Eidolon hand-offs.
 
 ### Step 1 — Compute payload SHA-256
 
@@ -239,44 +239,44 @@ Record the hex digest (64 lowercase hex characters).
 ### Step 2 — Generate message_id and resolve thread_id
 
 - Generate a UUIDv7 (or UUIDv4) as the `message_id` for this envelope.
-- `thread_id`: reuse the inbound envelope's `thread_id` if this mission was entered via escalation (APIVR-Δ → VIGIL) — the thread_id carries through the escalation chain. Generate a new UUID on first emit for consultant or post-hoc missions.
+- `thread_id`: reuse the inbound envelope's `thread_id` if this mission was entered via escalation (APIVR-Δ → Nashu) — the thread_id carries through the escalation chain. Generate a new UUID on first emit for consultant or post-hoc missions.
 - `parent_id`: set to the inbound envelope's `message_id` on escalation entry; `null` on consultant/post-hoc first emit.
 
 ### Step 3 — Fan-out: one envelope per recipient
 
-When the handoff routes to multiple recipients (e.g. SPEC_DEFECT → SPECTRA + IDG in parallel):
+When the handoff routes to multiple recipients (e.g. SPEC_DEFECT → SPECTRA + Orran in parallel):
 
 1. Write the payload `root-cause-report-<mission-id>.md` **once**.
 2. For each recipient, write a **separate** envelope file:
    - `root-cause-report-<mission-id>.envelope.apivr.json`
    - `root-cause-report-<mission-id>.envelope.spectra.json`
-   - `root-cause-report-<mission-id>.envelope.idg.json`
+   - `root-cause-report-<mission-id>.envelope.orran.json`
 3. Each envelope has a **distinct** `message_id`; all share the same `thread_id` and `parent_id`.
 4. `artifact.sha256` and `artifact.size_bytes` are identical across all envelopes (same payload bytes).
 5. `constraints.trust_level` MUST differ by contract:
-   - `vigil-to-apivr`: `"high"`
-   - `vigil-to-spectra`: `"high"`
-   - `vigil-to-idg`: `"standard"`
+   - `nashu-to-apivr`: `"high"`
+   - `nashu-to-spectra`: `"high"`
+   - `nashu-to-orran`: `"standard"`
 6. `ise.assertion_grade` (ECL v2.0 §6.5) is set **once per report, identically on every fan-out copy** — it describes how the payload was produced, not who receives it. See `skills/intervene/SKILL.md` § ISE Grade on the Root-Cause Report for the `validated` / `self-attested` rule. `ise.receiver_authorization` is `{auto_route: true, auto_merge: false, auto_deploy: false}` on every envelope.
 
 Fill all fields from `templates/root-cause-report.envelope.json`. The `objective` field MUST be ≤240 characters. The `context_delta.summary` MUST be ≤200 tokens (heuristic: ≤800 chars using `chars/4`). If `tokens_used > 4000`, warn (do not abort).
 
 ### Step 4 — Append emit trace events
 
-For each envelope written, append one JSONL line to `.eidolons/.trace/<thread_id>.jsonl` **relative to the consumer project root** (not the VIGIL install target). Create the `.eidolons/.trace/` directory if absent.
+For each envelope written, append one JSONL line to `.eidolons/.trace/<thread_id>.jsonl` **relative to the consumer project root** (not the Nashu install target). Create the `.eidolons/.trace/` directory if absent.
 
 ```jsonl
-{"ts":"<RFC3339>","event":"emit","message_id":"<uuid>","thread_id":"<uuid>","from":"vigil@<version>","to":"<recipient>@<version>","performative":"PROPOSE","integrity_method":"sha256","context_tokens":<int>,"model":"<host model>","tier":"standard"}
+{"ts":"<RFC3339>","event":"emit","message_id":"<uuid>","thread_id":"<uuid>","from":"nashu@<version>","to":"<recipient>@<version>","performative":"PROPOSE","integrity_method":"sha256","context_tokens":<int>,"model":"<host model>","tier":"standard"}
 ```
 
 ### Step 5 — Escalation-brief envelope (budget exhausted)
 
 On budget exhaustion (5 interventions, no FLIPPED result), the escalation-brief sidecar uses `templates/escalation-brief.envelope.json`:
 - `performative`: `"ESCALATE"`
-- `to.eidolon`: `"forge"` (lateral consult per roster `vigil.handoffs.lateral`)
-- `edge_origin`: `"roster"` (the `vigil → forge` edge is declared in `roster/index.yaml`)
+- `to.eidolon`: `"ignis"` (lateral consult per roster `nashu.handoffs.lateral`)
+- `edge_origin`: `"roster"` (the `nashu → ignis` edge is declared in `roster/index.yaml`)
 - `assumptions[]` MUST include `"trigger: budget-exhausted-no-flip"` (ECL §2.2.3)
-- `ise.assertion_grade`: always `"self-attested"` (ECL v2.0 §6.5) — budget exhaustion with no flip is VIGIL's own bounded-failure judgement, not an externally-gated pass. `ise.receiver_authorization`: `{auto_route: true, auto_merge: false, auto_deploy: false}`.
+- `ise.assertion_grade`: always `"self-attested"` (ECL v2.0 §6.5) — budget exhaustion with no flip is Nashu's own bounded-failure judgement, not an externally-gated pass. `ise.receiver_authorization`: `{auto_route: true, auto_merge: false, auto_deploy: false}`.
 
 Trace the emit event to `.eidolons/.trace/<thread_id>.jsonl` as above, with `performative: "ESCALATE"`.
 
@@ -295,7 +295,7 @@ mcp__crystalium__ingest(
 ```
 
 This records the root-cause-report at T1 with full ECL provenance
-(`from.eidolon=vigil` drives tier derivation; `integrity.value` is stored as
+(`from.eidolon=nashu` drives tier derivation; `integrity.value` is stored as
 `provenance.content_hash`). The authority flag (I-6) governs codebase writes,
 not memory substrate access — calling CRYSTALIUM tools is explicitly allowed
 under all authority modes.
@@ -311,7 +311,7 @@ flips this class of failure — commit it directly:
 mcp__crystalium__commit(
   layer      = "procedural",    # use "semantic" for root-cause class knowledge
   payload    = <the learned pattern — concise, matchable on future recall>,
-  provenance = { author_agent: "vigil", mission_id: <MISSION-ID> }
+  provenance = { author_agent: "nashu", mission_id: <MISSION-ID> }
 )
 ```
 
@@ -323,7 +323,7 @@ mcp__crystalium__commit(
 | Categorical root-cause knowledge (what pattern causes this signature) | `semantic` |
 | Raw mid-cycle observation not yet generalised | `episodic` |
 
-`author_agent` MUST be `"vigil"` on every direct commit. These entries feed
+`author_agent` MUST be `"nashu"` on every direct commit. These entries feed
 Dream's episodic→semantic promotion gate (corroboration threshold ≥2 across
 missions).
 
@@ -350,20 +350,20 @@ Phase L complete normally. Never hard-fail on absent CRYSTALIUM tools.
 
 ## Authority-Specific Output Rules
 
-| Authority | What VIGIL emits |
+| Authority | What Nashu emits |
 |-----------|------------------|
 | `read-only` | `root-cause-report.md` with simulated interventions described textually; `[ROOT-CAUSE]` downgraded to `[HYPOTHESIS-N]` with HIGH flag; no `verified-patch.diff` |
 | `sandbox` | `root-cause-report.md` with executed interventions; `[ROOT-CAUSE]` with H/M confidence; `verified-patch.diff` if survivor was code-change type |
 | `write` | Same as sandbox + `verified-patch.diff` ready for application to working branch |
 
-Write authority does NOT grant VIGIL permission to auto-apply patches. Application is a downstream step performed explicitly, by APIVR-Δ or human.
+Write authority does NOT grant Nashu permission to auto-apply patches. Application is a downstream step performed explicitly, by APIVR-Δ or human.
 
 ---
 
 ## Pitfalls
 
 - **Emitting `[ROOT-CAUSE]` without counterfactual flip.** Never. If the survivor was `no hypothesis flipped`, there is no `[ROOT-CAUSE]` — emit escalation.
-- **Recommending improvements beyond the verified fix.** VIGIL attributes; it does not design. Broader improvements go to SPECTRA as a separate mission.
+- **Recommending improvements beyond the verified fix.** Nashu attributes; it does not design. Broader improvements go to SPECTRA as a separate mission.
 - **Skipping walk-back.** The originating commit is the most valuable information for future prevention. Don't drop it.
 - **Failing to de-duplicate memory.** Signature bloat erodes the memory's value. Always query first.
 - **Routing wrongly.** A spec defect sent to APIVR-Δ wastes cycles — APIVR-Δ can't fix specs. Route by classification, not by convention.

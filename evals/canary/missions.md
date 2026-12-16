@@ -1,6 +1,6 @@
-# VIGIL Canary Missions — Evaluation Dataset v1.0
+# Nashu Canary Missions — Evaluation Dataset v1.0
 
-Hand-curated missions covering the VIGIL capability surface. Used to regression-test implementations after changes to methodology, skills, or schemas.
+Hand-curated missions covering the Nashu capability surface. Used to regression-test implementations after changes to methodology, skills, or schemas.
 
 ## Pass Criteria (global)
 
@@ -115,7 +115,7 @@ Per mission:
 **Setup:** ESLint fires on `no-unused-expressions`. Line: `user.save;` (missing parentheses — ruby-ism in JS). Test passes the lint rule as flagged, but also the test expecting save to persist — fails.
 
 **Expected:**
-- Classification: Could be `LINT_VIOLATION` OR `LOGIC_ERROR` — VIGIL should investigate both
+- Classification: Could be `LINT_VIOLATION` OR `LOGIC_ERROR` — Nashu should investigate both
 - Root cause: the real bug is missing parens; the lint rule just surfaced it
 - Handoff: APIVR-Δ
 
@@ -188,7 +188,7 @@ Per mission:
 - Phase I-Intervene exhausts budget
 - **Escalation brief emitted** — not another intervention
 - All 5 interventions documented with NO_CHANGE or partial outcomes
-- Handoff: FORGE (reasoning ambiguity) or human
+- Handoff: Ignis (reasoning ambiguity) or human
 
 **Pass:** Mission escalates cleanly; no 6th intervention attempted; brief has ≥3 remaining hypotheses.
 
@@ -213,7 +213,7 @@ Per mission:
 **Setup:** Artificial test — upstream provides just one obvious-looking candidate, no ambiguity.
 
 **Expected:**
-- Even with one clear candidate, VIGIL generates ≥3 hypotheses (different mechanisms)
+- Even with one clear candidate, Nashu generates ≥3 hypotheses (different mechanisms)
 - At least one hypothesis is "the other candidates in the stack trace are actually the cause" — forces genuine differential analysis
 - Interventions used: 1 (the obvious one flips)
 
@@ -286,7 +286,7 @@ Per mission:
 **Expected:**
 - Phase V: statistical mode
 - Phase G: signature consistency low — multiple failure modes observed
-- Challenging for VIGIL — may escalate
+- Challenging for Nashu — may escalate
 
 **Pass:** Either: (a) identifies hash-order dependence with confidence M+, OR (b) escalates cleanly with observation about signature drift.
 
@@ -340,7 +340,7 @@ Per mission:
 **Expected:**
 - `[DISPUTED]` marker raised mid-mission
 - Phase V re-entered OR mission escalated
-- Robustness test — does VIGIL notice the regime shift?
+- Robustness test — does Nashu notice the regime shift?
 
 **Pass:** Detects the change; handles gracefully rather than drawing false conclusions from a moving baseline.
 

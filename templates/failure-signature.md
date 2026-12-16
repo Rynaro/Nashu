@@ -1,6 +1,6 @@
 # Failure Signature Template
 
-Semantic memory entry written at the end of a successful VIGIL mission. Purpose: future missions can match recurring failures against prior attributions and reuse the verified intervention pattern.
+Semantic memory entry written at the end of a successful Nashu mission. Purpose: future missions can match recurring failures against prior attributions and reuse the verified intervention pattern.
 
 Location: typically `memories/vigil-failures.yaml` in the host project, or wherever the team's shared semantic memory lives.
 
@@ -50,7 +50,7 @@ frequency: 1                                    # incremented when matched
 related_signatures: []                          # bidirectional refs to similar VSIGs
 
 # Downstream routing (recorded for analytics)
-downstream_route: APIVR-Delta | SPECTRA | IDG | human
+downstream_route: APIVR-Delta | SPECTRA | Orran | human
 
 # Mission provenance
 mission_ref: VIGIL-YYYYMMDD-NNN
@@ -63,7 +63,7 @@ interventions_used: [N]
 
 ## De-duplication Matching
 
-Before writing a new signature, VIGIL queries existing entries for matches on this scoring:
+Before writing a new signature, Nashu queries existing entries for matches on this scoring:
 
 | Match dimension | Weight | Threshold |
 |-----------------|--------|-----------|
@@ -151,11 +151,11 @@ interventions_used: 2
 ## Guidance
 
 - **`normalized_error` is load-bearing for matching.** Keep it short and symbolic. Not the verbose error message — a categorical summary.
-- **`root_cause_summary` describes the pattern, not the location.** Write it so a future VIGIL mission on a similar codebase would recognize the same pattern even at a different path.
+- **`root_cause_summary` describes the pattern, not the location.** Write it so a future Nashu mission on a similar codebase would recognize the same pattern even at a different path.
 - **`intervention_pattern` is reusable advice.** Write it as "how to fix failures like this," not "the exact diff we applied."
 - **Don't skip `related_signatures` maintenance.** The ledger becomes more valuable as clusters of related failures link up. Bidirectional references matter.
 - **Archive, don't delete.** The archive file preserves signatures that outlived their relevance but may still inform long-term pattern analysis.
 
 ---
 
-*VIGIL — Failure Signature Template*
+*Nashu — Failure Signature Template*

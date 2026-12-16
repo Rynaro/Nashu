@@ -1,6 +1,6 @@
 contract_version: "1.0"
 from: apivr
-to: vigil
+to: nashu
 edge_origin: roster
 performatives_allowed:
   - ESCALATE
@@ -20,8 +20,8 @@ context_delta:
   required_handles: []
 trust_level: high
 notes: >
-  APIVR-Δ escalates to VIGIL when the Reflect phase exhausts its 3-failure
+  APIVR-Δ escalates to Nashu when the Reflect phase exhausts its 3-failure
   threshold on the same category. Performative MUST be ESCALATE for the
   threshold path; REQUEST is reserved for ad-hoc forensic asks that do not
   cross the threshold. Listed in roster: apivr.handoffs.lateral contains
-  vigil.
+  nashu.

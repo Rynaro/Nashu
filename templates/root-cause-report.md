@@ -1,8 +1,8 @@
 # Root-Cause Report Template
 
-> **ECL v2.0 note:** When emitted via VIGIL, this payload is accompanied by `<basename>.envelope.json` (or `<basename>.envelope.<recipient>.json` for fan-out) per ECL v2.0. Body shape unchanged — the envelope wraps but does not redefine. The envelope's optional `ise.assertion_grade` is conditional on authority; see `skills/intervene/SKILL.md` § ISE Grade on the Root-Cause Report. See `skills/learn/SKILL.md` § Envelope Emission for the sidecar construction procedure.
+> **ECL v2.0 note:** When emitted via Nashu, this payload is accompanied by `<basename>.envelope.json` (or `<basename>.envelope.<recipient>.json` for fan-out) per ECL v2.0. Body shape unchanged — the envelope wraps but does not redefine. The envelope's optional `ise.assertion_grade` is conditional on authority; see `skills/intervene/SKILL.md` § ISE Grade on the Root-Cause Report. See `skills/learn/SKILL.md` § Envelope Emission for the sidecar construction procedure.
 
-The primary deliverable of a VIGIL mission. Fill each section with evidence-anchored content. Schema-validated at emission.
+The primary deliverable of a Nashu mission. Fill each section with evidence-anchored content. Schema-validated at emission.
 
 ---
 
@@ -27,7 +27,7 @@ The primary deliverable of a VIGIL mission. Fill each section with evidence-anch
 
 **Confidence**: H | M | L
 
-**Handoff**: → [APIVR-Δ | SPECTRA | IDG | FORGE | human]
+**Handoff**: → [APIVR-Δ | SPECTRA | Orran | Ignis | human]
 
 ---
 
@@ -188,7 +188,7 @@ The primary deliverable of a VIGIL mission. Fill each section with evidence-anch
 ## Handoff
 
 ```yaml
-primary_recipient: APIVR-Delta | SPECTRA | IDG | FORGE | human
+primary_recipient: APIVR-Delta | SPECTRA | Orran | Ignis | human
 rationale: "[one-sentence routing reason]"
 artifact_path: "[path to this report]"
 supplementary_artifacts:
@@ -228,7 +228,7 @@ phase_breakdown:
 
 ## Provenance
 
-- **VIGIL version**: <version>
+- **Nashu version**: <version>
 - **Methodology version**: 1.0
 - **Generated**: [ISO-8601]
 - **Failure signature ref**: [VSIG-YYYYMMDD-NNN] (memory entry)
@@ -247,4 +247,4 @@ phase_breakdown:
 
 ---
 
-*VIGIL — Root-Cause Report Template*
+*Nashu — Root-Cause Report Template*

@@ -4,8 +4,8 @@
   "thread_id": "{{ thread_id }}",
   "parent_id": "{{ parent_id }}",
   "from": {
-    "eidolon": "vigil",
-    "version": "1.8.0"
+    "eidolon": "nashu",
+    "version": "1.10.0"
   },
   "to": {
     "eidolon": "{{ to.eidolon }}",

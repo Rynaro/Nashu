@@ -1,5 +1,5 @@
 ---
-name: vigil-isolate
+name: nashu-isolate
 description: Phase I (Isolate) — narrows the fault surface to ≤8 candidate nodes via delta-debugging-style reduction. Preserves failure throughout reduction; records ruled-out evidence. Use after `reproduction.md` is stable and `DETERMINISM_VERDICT ≠ intermittent`, before the Graph phase.
 allowed-tools: git_bisect, git_log, view_file, search_symbol, search_text, run_test, dep_graph_query
 metadata:
@@ -58,7 +58,7 @@ For `REGRESSION` category: add `git bisect` to identify the introducing commit. 
 
 ### Source 3 — Scope bounds from upstream
 
-If upstream artifact (APIVR-Δ `repair-failed-report.md`, spec, or scout-report from ATLAS) declared a scope, respect it. Candidates outside the declared scope require explicit justification (e.g., "symptom traces cross the boundary because of [evidence]").
+If upstream artifact (APIVR-Δ `repair-failed-report.md`, spec, or scout-report from Locke) declared a scope, respect it. Candidates outside the declared scope require explicit justification (e.g., "symptom traces cross the boundary because of [evidence]").
 
 ---
 
@@ -183,7 +183,7 @@ scope_bounds:
 - **Inferring candidates.** Every candidate needs a path:lines anchor and a traceable reason.
 - **Cascading reduction too aggressively.** If you're down to 0 candidates, you reduced wrong — escalate.
 - **Chasing a candidate because it "looks suspicious."** Anchor the suspicion in stack trace, churn, or dep graph. Vibes are not evidence.
-- **Skipping ruled-out records.** The next VIGIL mission on related code will thank you.
+- **Skipping ruled-out records.** The next Nashu mission on related code will thank you.
 
 ---
 

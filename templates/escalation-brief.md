@@ -1,18 +1,18 @@
 # Escalation Brief Template
 
-Emitted when the VIGIL mission cannot produce a verified `[ROOT-CAUSE]` within the 5-intervention budget. This is NOT a failure of the agent — it is the correct response to genuine ambiguity. The brief preserves all evidence gathered so downstream (FORGE, human, or a re-scoped VIGIL mission) can continue.
+Emitted when the Nashu mission cannot produce a verified `[ROOT-CAUSE]` within the 5-intervention budget. This is NOT a failure of the agent — it is the correct response to genuine ambiguity. The brief preserves all evidence gathered so downstream (Ignis, human, or a re-scoped Nashu mission) can continue.
 
 ---
 
 ## Document Skeleton
 
 ```markdown
-# VIGIL Escalation Brief
+# Nashu Escalation Brief
 
 **Mission ID**: VIGIL-YYYYMMDD-NNN
 **Escalation reason**: [budget_exhausted | intermittent_reproduction | cyclic_graph | disputed_oracle | authority_insufficient]
 **Generated**: [ISO-8601]
-**Routing target**: FORGE | human | re-scoped VIGIL
+**Routing target**: Ignis | human | re-scoped Nashu
 
 ---
 
@@ -84,7 +84,7 @@ All 5 interventions (or fewer if halted for a different reason):
 
 ## Competing Hypotheses Remaining
 
-[Hypotheses that were not fully falsified. These are FORGE's or human's starting points.]
+[Hypotheses that were not fully falsified. These are Ignis's or human's starting points.]
 
 ### [HYPOTHESIS-N]: [one-line description]
 
@@ -113,7 +113,7 @@ All 5 interventions (or fewer if halted for a different reason):
 [The single most valuable section of this brief. Specific, actionable.]
 
 1. [What evidence type, from where, that would flip one of the remaining hypotheses]
-2. [What broader reasoning or domain knowledge — if routing to FORGE]
+2. [What broader reasoning or domain knowledge — if routing to Ignis]
 3. [What human-only judgment — if routing to human]
 
 Example entries:
@@ -155,7 +155,7 @@ escalation_reason: budget_exhausted | intermittent_reproduction | cyclic_graph |
 ## Handoff
 
 ```yaml
-primary_recipient: FORGE | human | VIGIL (re-scoped)
+primary_recipient: Ignis | human | Nashu (re-scoped)
 rationale: "[one-sentence reason]"
 artifact_path: "[path to this brief]"
 supplementary_artifacts:
@@ -167,7 +167,7 @@ fallback_recipient: human
 recommended_next_action: |
   [Specific prose instruction for the recipient. Not "figure it out" —
   something actionable. Example: "Request production-log access for
-  the /vote endpoint, then re-invoke VIGIL with the expanded evidence
+  the /vote endpoint, then re-invoke Nashu with the expanded evidence
   as upstream artifact."]
 ```
 
@@ -175,7 +175,7 @@ recommended_next_action: |
 
 ## Provenance
 
-- **VIGIL version**: <version>
+- **Nashu version**: <version>
 - **Generated**: [ISO-8601]
 - **Failure signature**: [VSIG-YYYYMMDD-NNN — partial entry written with confidence=L, marked as open]
 - **Flags**: [GAP | DISPUTED | FLAKE — applicable markers]
@@ -185,12 +185,12 @@ recommended_next_action: |
 
 ## Guidance
 
-- **Escalation is a success, not a failure.** If the mission was genuinely ambiguous within the 5-intervention budget, this brief is the highest-value deliverable VIGIL could produce — a structured evidence bundle that will accelerate whoever comes next.
+- **Escalation is a success, not a failure.** If the mission was genuinely ambiguous within the 5-intervention budget, this brief is the highest-value deliverable Nashu could produce — a structured evidence bundle that will accelerate whoever comes next.
 - **"What evidence would resolve this" is mandatory.** Do not escalate with "I don't know what to do." Always name what would unblock.
 - **Ruled-out entries save cycles.** Do not omit them to keep the brief short. The reason we escalated the mission is precisely because ambiguity exists — preserving the negative findings is how downstream avoids re-treading.
-- **Route honestly.** FORGE is for reasoning ambiguity (multiple hypotheses remain, needs broader analysis). Human is for judgment/policy calls (spec defects, authority decisions, safety-critical). Re-scoped VIGIL is for evidence gaps (need more logs, need wider scope).
+- **Route honestly.** Ignis is for reasoning ambiguity (multiple hypotheses remain, needs broader analysis). Human is for judgment/policy calls (spec defects, authority decisions, safety-critical). Re-scoped Nashu is for evidence gaps (need more logs, need wider scope).
 - **Partial entries in the failure-signature ledger.** Write a VSIG entry with `confidence: L` and a note that the mission escalated. If a future mission resolves this, it can upgrade the entry.
 
 ---
 
-*VIGIL — Escalation Brief Template*
+*Nashu — Escalation Brief Template*

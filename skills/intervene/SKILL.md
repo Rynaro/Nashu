@@ -1,5 +1,5 @@
 ---
-name: vigil-intervene
+name: nashu-intervene
 description: Phase I (Intervene) — falsifies hypotheses via counterfactual replay. Designs minimal interventions for each root candidate; runs in sandbox; root cause is the candidate whose intervention flips failure→success. Hard cap 5 interventions. Use after `idg.md` identifies ≥1 ROOT_CANDIDATE, before emitting the root-cause report.
 allowed-tools: apply_patch_sandboxed, revert_patch, run_test, inject_oracle, statistical_replay
 metadata:
@@ -176,7 +176,7 @@ Verdict: **FLIPPED only if ≥4 of 5 runs pass**. 3/5 is not enough — the nois
 |-----------|----------------------|
 | `read-only` | Interventions are **described but not executed**. Output marks each as `simulated`. Downstream (APIVR-Δ or human) must validate. No `[ROOT-CAUSE]` emission possible — highest confidence is `[HYPOTHESIS-N]` with high-priority flag. |
 | `sandbox` | Interventions execute in the pluggable sandbox adapter only. Working tree untouched. Counterfactual flips are real; `[ROOT-CAUSE]` emission permitted. |
-| `write` | Sandbox-first always. If sandbox run flips, the surviving intervention may be emitted as `verified-patch.diff` for application to working branch. Application itself is still a downstream step — VIGIL emits the patch; it does not auto-apply to the working tree unless explicitly requested. |
+| `write` | Sandbox-first always. If sandbox run flips, the surviving intervention may be emitted as `verified-patch.diff` for application to working branch. Application itself is still a downstream step — Nashu emits the patch; it does not auto-apply to the working tree unless explicitly requested. |
 
 ---
 
@@ -184,7 +184,7 @@ Verdict: **FLIPPED only if ≥4 of 5 runs pass**. 3/5 is not enough — the nois
 
 `root-cause-report.envelope.json`'s optional `ise.assertion_grade` (ECL v2.0
 §6.5) is **conditional on the authority row above**, not a fixed value —
-VIGIL's primary deliverable has two authority-gated emission shapes, and the
+Nashu's primary deliverable has two authority-gated emission shapes, and the
 grade must say which one actually happened:
 
 - **`validated`** — authority ∈ `{sandbox, write}` **and** the survivor
@@ -195,22 +195,22 @@ grade must say which one actually happened:
 - **`self-attested`** — authority = `read-only`. Interventions were
   *simulated*, not executed (see the table above); `[ROOT-CAUSE]` never
   fires, only `[HYPOTHESIS-N]` with a high-priority flag. No external gate
-  ran, so the honest grade is VIGIL's own judgement, not `validated`.
+  ran, so the honest grade is Nashu's own judgement, not `validated`.
 
 There is no case where a `root-cause-report` ships with `unverified` — Phase
 L never emits the report without at least a simulated or real intervention
-result — and `human-reviewed` is reserved for an operator sign-off VIGIL
+result — and `human-reviewed` is reserved for an operator sign-off Nashu
 cannot claim on its own behalf.
 
 `escalation-brief.envelope.json` is always `"self-attested"`: budget
-exhaustion with no `FLIPPED` result (this section, above) is VIGIL's own
+exhaustion with no `FLIPPED` result (this section, above) is Nashu's own
 bounded-failure judgement, not an externally-gated pass — see § ECL
 Escalation-Brief Envelope below.
 
 Both envelope kinds set `ise.receiver_authorization:
-{auto_route: true, auto_merge: false, auto_deploy: false}` — VIGIL findings
+{auto_route: true, auto_merge: false, auto_deploy: false}` — Nashu findings
 route automatically but never authorize a receiver to merge or deploy on
-VIGIL's say-so alone.
+Nashu's say-so alone.
 
 ---
 
@@ -224,9 +224,9 @@ If 5 interventions run without a FLIPPED result:
    - The current hypothesis log
    - The full IDG
    - What evidence would resolve the ambiguity
-3. **Route to FORGE** (reasoner) by default — ambiguity in root cause is FORGE's domain. Alternative routing: human if the failure class is safety-critical.
+3. **Route to Ignis** (reasoner) by default — ambiguity in root cause is Ignis's domain. Alternative routing: human if the failure class is safety-critical.
 
-**Rationale.** Unbounded self-correction degrades output quality (CorrectBench 2025). Five interventions, each minimal and each testing a distinct hypothesis, is enough to resolve most attributable failures. Missions that exceed this budget are genuinely ambiguous and need either broader reasoning (FORGE) or more evidence (re-scope and re-run VIGIL).
+**Rationale.** Unbounded self-correction degrades output quality (CorrectBench 2025). Five interventions, each minimal and each testing a distinct hypothesis, is enough to resolve most attributable failures. Missions that exceed this budget are genuinely ambiguous and need either broader reasoning (Ignis) or more evidence (re-scope and re-run Nashu).
 
 ---
 
@@ -277,7 +277,7 @@ budget:
 
 ## ECL Escalation-Brief Envelope
 
-On budget exhaustion (5 interventions, no FLIPPED result), the escalation-brief payload is wrapped per `templates/escalation-brief.envelope.json` with `performative: "ESCALATE"` and `to.eidolon: "forge"`. The `assumptions[]` array MUST include `"trigger: budget-exhausted-no-flip"` (ECL §2.2.3). The `edge_origin` is `"roster"` — the `vigil → forge` lateral edge is declared in `roster/index.yaml`. `ise.assertion_grade` is always `"self-attested"` — see § ISE Grade on the Root-Cause Report above for the rule and rationale shared by both emitted envelope kinds.
+On budget exhaustion (5 interventions, no FLIPPED result), the escalation-brief payload is wrapped per `templates/escalation-brief.envelope.json` with `performative: "ESCALATE"` and `to.eidolon: "ignis"`. The `assumptions[]` array MUST include `"trigger: budget-exhausted-no-flip"` (ECL §2.2.3). The `edge_origin` is `"roster"` — the `nashu → ignis` lateral edge is declared in `roster/index.yaml`. `ise.assertion_grade` is always `"self-attested"` — see § ISE Grade on the Root-Cause Report above for the rule and rationale shared by both emitted envelope kinds.
 
 See `skills/learn/SKILL.md` § Envelope Emission for the full envelope construction procedure (SHA-256 computation, trace-event append, `thread_id` resolution).
 

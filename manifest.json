@@ -2,8 +2,8 @@
   "$schema": "https://github.com/Rynaro/eidolons-eiis/blob/v3.0.0/schemas/package-manifest.v3.json",
   "schema_version": "3.0",
   "eiis_version": "3.0.0",
-  "name": "vigil",
-  "version": "1.9.0",
+  "name": "nashu",
+  "version": "1.10.0",
   "methodology": "VIGIL",
   "entrypoints": {
     "persona": "PERSONA.md",
